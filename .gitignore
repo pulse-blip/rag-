@@ -1,0 +1,35 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+venv/
+.venv/
+env/
+ENV/
+*.egg-info/
+dist/
+build/
+
+# Данные и модели
+documents/*
+!documents/.gitkeep
+models/
+*.gguf
+*.bin
+*.index
+_faiss.index
+_meta.json
+
+# Секреты
+.env
+.env.local
+*.key
+
+# IDE
+.vscode/
+.idea/
+*.swp
+.DS_Store
+Thumbs.db
