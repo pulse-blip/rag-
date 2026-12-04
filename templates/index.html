@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>RAG-ассистент по документам</title>
+<link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+<div class="app">
+  <aside class="sidebar">
+    <h1>📚 RAG-ассистент</h1>
+    <p class="subtitle">Локальный поиск по вашим документам</p>
+
+    <div id="dropzone" class="dropzone">
+      <p>Перетащите папку или файлы сюда</p>
+      <p class="hint">PDF · DOCX · TXT · MD</p>
+      <input type="file" id="fileInput" multiple hidden>
+      <button id="pickBtn" class="btn">Выбрать файлы</button>
+      <button id="pickDirBtn" class="btn ghost">Выбрать папку</button>
+      <input type="file" id="dirInput" webkitdirectory directory multiple hidden>
+    </div>
+
+    <div class="stats">
+      <div><span id="statDocs">0</span><small>документов</small></div>
+      <div><span id="statChunks">0</span><small>фрагментов</small></div>
+    </div>
+
+    <div id="uploadLog" class="upload-log"></div>
+    <button id="clearBtn" class="btn danger">Очистить базу</button>
+  </aside>
+
+  <main class="chat">
+    <div id="messages" class="messages">
+      <div class="msg bot">
+        <div class="bubble">
+          Привет! Загрузите документы слева и задайте вопрос — я найду ответ
+          в их содержимом и покажу источники.
+        </div>
+      </div>
+    </div>
+
+    <form id="askForm" class="composer">
+      <textarea id="question" placeholder="Задайте вопрос по документам…" rows="1"></textarea>
+      <button type="submit" id="sendBtn">➤</button>
+    </form>
+  </main>
+</div>
+<script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>
